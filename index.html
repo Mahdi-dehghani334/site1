@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>نگارستان دستور — تشخیص هوشمند نقش‌های دستوری فارسی هفتم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta base structure tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+      --font-headline: 'Noto Naskh Arabic', serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+      --soft-shadow: 0 4px 18px rgb(22 35 59 / 0.05);
+      --soft-shadow-raised: 0 8px 28px rgb(22 35 59 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* 2. Iranian Traditional Turquoise & Lapis Lazuli Palette Override (User Requested) */
+      --background: #f7f4ec;              /* کاغذ آهارمهره و گچ‌بری روشن */
+      --surface-container-low: #fdfcf8;   /* زمینه کارت‌های روشن و پاکیزه */
+      --surface-container: #efeae0;       /* طاقچه و قاب‌های ملایم */
+      --surface-container-high: #e4ddd0;  /* سطح فعال و جداکننده‌های ملایم */
+
+      --on-surface: #14223d;              /* جوهر لاجوردی عمیق با خوانایی بالا */
+      --on-surface-variant: #3e4e68;      /* لاجوردی خاکی برای نوشته‌های فرعی */
+
+      --outline: #a69981;
+      --outline-variant: #dbd2c0;
+
+      --primary: #0b6e6d;                 /* فیروزه‌ای اصیل نیشابور و اصفهان */
+      --on-primary: #ffffff;
+      --primary-container: #e2f4f2;       /* شست‌وشوی لطیف فیروزه‌ای */
+      --on-primary-container: #074746;
+      --primary-border: #8bc7c4;
+
+      --secondary: #1d3c78;               /* لاجوردی اصیل کاشی‌کاری ایرانی */
+      --on-secondary: #ffffff;
+      --secondary-container: #e7eef9;     /* شست‌وشوی ملایم لاجوردی */
+      --on-secondary-container: #132852;
+      --secondary-border: #adc0e3;
+
+      --tertiary: #9a7022;                /* زرین و برنجی برای نقوش اسلیمی */
+      --tertiary-container: #f8f0dc;      /* زمینه طلایی ملایم */
+      --on-tertiary-container: #63450b;
+      --tertiary-border: #dbc288;
+
+      --error: #b3262e;                   /* لاکی سنتی برای خطا */
+      --error-container: #fcebeb;
+      --on-error-container: #7c171d;
+
+      /* Role badge palette (harmonized with turquoise, lapis, ochre, crimson) */
+      --role-verb-bg: #e7eef9;
+      --role-verb-ink: #132852;
+      --role-verb-border: #adc0e3;
+
+      --role-subj-bg: #e2f4f2;
+      --role-subj-ink: #074746;
+      --role-subj-border: #8bc7c4;
+
+      --role-obj-bg: #f8f0dc;
+      --role-obj-ink: #63450b;
+      --role-obj-border: #dbc288;
+
+      --role-comp-bg: #e6f0ec;
+      --role-comp-ink: #164a3b;
+      --role-comp-border: #a3cbbd;
+
+      --role-pred-bg: #efeaf8;
+      --role-pred-ink: #3c266b;
+      --role-pred-border: #c4b5e3;
+
+      --role-voc-bg: #fbeee6;
+      --role-voc-ink: #7d3312;
+      --role-voc-border: #dfb39b;
+
+      --role-adj-bg: #e3f3f7;
+      --role-adj-ink: #0b4c5e;
+      --role-adj-border: #96cedb;
+
+      --role-gen-bg: #f3ece1;
+      --role-gen-ink: #4f3b21;
+      --role-gen-border: #cfbda3;
+
+      --role-adv-bg: #edf3e4;
+      --role-adv-ink: #2f4f18;
+      --role-adv-border: #b6cca0;
+
+      --role-conj-bg: #f4ebf5;
+      --role-conj-ink: #57265e;
+      --role-conj-border: #d2b2d6;
+
+      --brass-gradient: linear-gradient(90deg, #dfd2b6, #9a7022, #dfd2b6);
+      --tile-top-border: linear-gradient(90deg, #1d3c78 0%, #0b6e6d 50%, #1d3c78 100%);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #0b6e6d;
+      --warning: #9a7022;
+      --focus: #0b6e6d;
+
+      /* Type scale for Focused Tool */
+      --display-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.2rem);
+      --headline-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Iranian tilework hairline bar */
+    .tile-crown {
+      height: 5px;
+      width: 100%;
+      background: var(--tile-top-border);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 920px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header with delicate Eslimi corner motifs */
+    .hero-banner {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      overflow: hidden;
+    }
+
+    .eslimi-corner {
+      position: absolute;
+      top: 0;
+      width: 84px;
+      height: 84px;
+      color: var(--tertiary);
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .eslimi-corner-right { right: 0; }
+    .eslimi-corner-left { left: 0; transform: scaleX(-1); }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--secondary-border);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.3;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .hero-title .accent-word {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      margin: 0 auto;
+      max-width: 58ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Brass & Eslimi ornament divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md) var(--space-xs);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .shamseh-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Input Workspace Card */
+    .panel-card {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .samples-bar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .section-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .samples-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .sample-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .sample-chip:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-primary-container);
+    }
+    .sample-chip.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .sample-chip:active {
+      transform: scale(0.98);
+    }
+
+    .input-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .text-input,
+    .sentence-textarea {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 46px;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .sentence-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+    .text-input:focus,
+    .sentence-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    /* Interactive Sentence Token Strip */
+    .tokens-box {
+      background-color: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .tokens-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .token-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .token-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .token-btn:hover {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary-border);
+      color: var(--on-secondary-container);
+    }
+    .token-btn.is-selected {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+      font-weight: 700;
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Target word + action row aligned at bottom */
+    .target-action-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background-color: transparent;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+
+    .inline-notice {
+      margin-top: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: none;
+    }
+    .inline-notice.is-visible {
+      display: block;
+    }
+    .inline-notice.is-error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error);
+    }
+    .inline-notice.is-info {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+    }
+
+    /* Arched Result Card (Terracotta signature silhouette) */
+    .result-arch-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+      position: relative;
+      overflow: hidden;
+      animation: fadeDrift var(--dur-long) var(--ease-out);
+    }
+
+    .result-arch-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 5px;
+      background: var(--tile-top-border);
+    }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .result-word-context {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .result-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .result-target-display {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      border: 1.5px solid var(--primary-border);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Role-specific badge colors via tokens */
+    .role-badge[data-role="فعل"] { background-color: var(--role-verb-bg); color: var(--role-verb-ink); border-color: var(--role-verb-border); }
+    .role-badge[data-role="نهاد"] { background-color: var(--role-subj-bg); color: var(--role-subj-ink); border-color: var(--role-subj-border); }
+    .role-badge[data-role="مفعول"] { background-color: var(--role-obj-bg); color: var(--role-obj-ink); border-color: var(--role-obj-border); }
+    .role-badge[data-role="متمم"] { background-color: var(--role-comp-bg); color: var(--role-comp-ink); border-color: var(--role-comp-border); }
+    .role-badge[data-role="مسند"] { background-color: var(--role-pred-bg); color: var(--role-pred-ink); border-color: var(--role-pred-border); }
+    .role-badge[data-role="منادا"] { background-color: var(--role-voc-bg); color: var(--role-voc-ink); border-color: var(--role-voc-border); }
+    .role-badge[data-role="صفت"] { background-color: var(--role-adj-bg); color: var(--role-adj-ink); border-color: var(--role-adj-border); }
+    .role-badge[data-role="مضاف‌الیه"] { background-color: var(--role-gen-bg); color: var(--role-gen-ink); border-color: var(--role-gen-border); }
+    .role-badge[data-role="قید"] { background-color: var(--role-adv-bg); color: var(--role-adv-ink); border-color: var(--role-adv-border); }
+    .role-badge[data-role="معطوف"] { background-color: var(--role-conj-bg); color: var(--role-conj-ink); border-color: var(--role-conj-border); }
+
+    /* Highlighted sentence readout */
+    .sentence-highlight-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 2;
+      color: var(--on-surface);
+    }
+
+    .hl-target {
+      display: inline-block;
+      padding: 0 var(--space-sm);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 700;
+    }
+
+    .hl-helper {
+      display: inline-block;
+      padding: 0 var(--space-xs);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+
+    /* Two-Stage Double-Check Pipeline */
+    .double-check-wrapper {
+      container-type: inline-size;
+      margin-top: var(--space-lg);
+    }
+
+    .double-check-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 560px) {
+      .stages-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .stage-box {
+      background-color: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stage-box.is-verified {
+      background-color: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .stage-box.is-verified .stage-pill {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .stage-heading {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--body-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .stage-text {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      line-height: 1.75;
+    }
+
+    /* Bottom Simple 7th-Grade Golden Question & Grammar Test Card */
+    .golden-test-card {
+      background-color: var(--tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      border-right: 5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .golden-test-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .golden-test-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .golden-question-box {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    .golden-question-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .golden-question-text {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.75;
+    }
+
+    .golden-applied-answer {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      line-height: 1.8;
+    }
+
+    @keyframes fadeDrift {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Mobile Page-Level Responsiveness */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .hero-banner {
+        padding: var(--space-md);
+      }
+      .eslimi-corner {
+        width: 56px;
+        height: 56px;
+        opacity: 0.25;
+      }
+      .panel-card,
+      .result-arch-card,
+      .golden-test-card {
+        padding: var(--space-md);
+      }
+      .target-action-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+      .result-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tile-crown" aria-hidden="true"></div>
+
+  <main class="page-grid">
+    <header class="hero-banner">
+      <!-- Subtle Eslimi / Arabesque corner SVG motifs -->
+      <svg class="eslimi-corner eslimi-corner-right" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M98 2C75 2 62 16 56 30C51 42 42 52 28 54C16 56 6 66 4 86" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M98 14C81 14 70 25 65 37C60 48 52 58 38 61C25 64 16 74 14 94" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M74 16C74 25 66 32 58 32C62 24 67 19 74 16Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.16"/>
+        <path d="M46 42C46 50 39 57 31 57C35 49 40 45 46 42Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.16"/>
+        <circle cx="84" cy="14" r="3" fill="currentColor"/>
+      </svg>
+      <svg class="eslimi-corner eslimi-corner-left" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M98 2C75 2 62 16 56 30C51 42 42 52 28 54C16 56 6 66 4 86" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M98 14C81 14 70 25 65 37C60 48 52 58 38 61C25 64 16 74 14 94" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M74 16C74 25 66 32 58 32C62 24 67 19 74 16Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.16"/>
+        <path d="M46 42C46 50 39 57 31 57C35 49 40 45 46 42Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.16"/>
+        <circle cx="84" cy="14" r="3" fill="currentColor"/>
+      </svg>
+
+      <div class="hero-kicker">ادبیات فارسی پایه هفتم</div>
+      <h1 class="hero-title">تشخیص هوشمند <span class="accent-word">نقش‌های دستوری</span></h1>
+      <p class="hero-subtitle">جمله را بنویسید، کلمهٔ مورد نظر را انتخاب کنید تا با بررسی دو مرحله‌ای، نقش دستوری و آزمون تشخیص آن نمایش داده شود.</p>
+
+      <div class="ornament-rule" aria-hidden="true">
+        <svg class="shamseh-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.18"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Input Panel -->
+    <section class="panel-card" aria-label="ورودی جمله و کلمه">
+      <div class="samples-bar">
+        <span class="section-label">نمونه‌های آماده کتاب فارسی هفتم:</span>
+        <div class="samples-list" id="samples-list"></div>
+      </div>
+
+      <div class="input-stack">
+        <div class="field-group">
+          <label class="section-label" for="sentence-input">۱. جمله یا متن خود را بنویسید:</label>
+          <textarea
+            id="sentence-input"
+            class="sentence-textarea"
+            rows="2"
+            oninput="handleSentenceInput()"
+            placeholder="مثال: دانش‌آموزِ کوشا دیروز کتابِ داستان را با علاقه خواند."
+          ></textarea>
+        </div>
+
+        <div class="tokens-box">
+          <p class="tokens-hint">برای انتخاب سریع و دقیق، روی هر واژه از جمله بزنید:</p>
+          <div class="token-chips-row" id="token-chips-row"></div>
+        </div>
+
+        <div class="target-action-row">
+          <div class="field-group">
+            <label class="section-label" for="target-word-input">۲. کلمه مورد نظر:</label>
+            <input
+              type="text"
+              id="target-word-input"
+              class="text-input"
+              oninput="handleTargetInput()"
+              onkeydown="handleTargetKeydown(event)"
+              placeholder="مثال: کوشا"
+            >
+          </div>
+          <button type="button" class="btn-primary" onclick="runAnalysis()">
+            <span>تشخیص نقش</span>
+          </button>
+          <button type="button" class="btn-secondary" onclick="clearWorkspace()">
+            <span>پاک کردن</span>
+          </button>
+        </div>
+
+        <div id="inline-notice" class="inline-notice" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Primary Arched Result Card -->
+    <section class="result-arch-card" id="result-card" aria-live="polite">
+      <div class="result-header">
+        <div class="result-word-context">
+          <span class="result-kicker">کلمهٔ بررسی‌شده در جمله:</span>
+          <h2 class="result-target-display" id="result-target-display">—</h2>
+        </div>
+        <div class="role-badge" id="result-role-badge" data-role="صفت">—</div>
+      </div>
+
+      <div class="sentence-highlight-box" id="sentence-highlight-box"></div>
+
+      <div class="double-check-wrapper">
+        <div class="double-check-title">
+          <svg class="shamseh-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M9 12L11 14L15 10M12 3L14.5 5.5H18.5V9.5L21 12L18.5 14.5V18.5H14.5L12 21L9.5 18.5H5.5V14.5L3 12L5.5 9.5V5.5H9.5L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>تحلیل دو مرحله‌ای و اعتبارسنجی دقیق (پایه هفتم):</span>
+        </div>
+
+        <div class="stages-grid">
+          <article class="stage-box">
+            <span class="stage-pill">مرحله ۱: جایگاه و نشانه‌ها</span>
+            <h3 class="stage-heading" id="stage1-heading">—</h3>
+            <p class="stage-text" id="stage1-text">—</p>
+          </article>
+
+          <article class="stage-box is-verified">
+            <span class="stage-pill">مرحله ۲: اعتبارسنجی دو مرحله‌ای</span>
+            <h3 class="stage-heading" id="stage2-heading">—</h3>
+            <p class="stage-text" id="stage2-text">—</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple 7th Grade Golden Question & Grammar Test Card -->
+    <section class="golden-test-card" id="golden-test-card" aria-label="پرسش طلایی و آزمون دستوری پایه هفتم">
+      <div class="golden-test-header">
+        <svg class="shamseh-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.22"/>
+        </svg>
+        <h2 class="golden-test-title" id="golden-card-title">پرسش طلایی و آزمون دستوری</h2>
+      </div>
+
+      <div class="golden-question-box">
+        <span class="golden-question-label" id="golden-label">آزمون تشخیص در کتاب فارسی هفتم:</span>
+        <p class="golden-question-text" id="golden-question-text">—</p>
+      </div>
+
+      <p class="golden-applied-answer" id="golden-applied-answer">—</p>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const SAMPLE_SENTENCES = [
+      {
+        label: `صفت و مضاف‌الیه`,
+        sentence: `دانش‌آموزِ کوشا دیروز کتابِ داستان را با علاقه خواند.`,
+        target: `کوشا`,
+        index: 1
+      },
+      {
+        label: `مسند و متمم`,
+        sentence: `هوایِ بهاری در این باغ بسیار دلپذیر است.`,
+        target: `دلپذیر`,
+        index: 6
+      },
+      {
+        label: `منادا و متمم`,
+        sentence: `ای دوست، امروز به کتابخانهٔ مدرسه برو.`,
+        target: `دوست`,
+        index: 1
+      },
+      {
+        label: `نهاد و معطوف`,
+        sentence: `پدر و مادر، چراغِ روشنِ خانه هستند.`,
+        target: `مادر`,
+        index: 2
+      },
+      {
+        label: `مفعول و قید`,
+        sentence: `معلمِ مهربان، شعرِ زیبایِ حافظ را آرام خواند.`,
+        target: `شعرِ`,
+        index: 2
+      },
+      {
+        label: `حیاط و درخت (تفکیک)`,
+        sentence: `پرندهٔ کوچک بر شاخهٔ بلندِ درخت نشست.`,
+        target: `درخت`,
+        index: 5
+      }
+    ];
+
+    const PREPOSITIONS = new Set([
+      `از`, `به`, `با`, `در`, `بر`, `برای`, `تا`, `جز`, `مگر`, `بی`, `بدون`,
+      `سوی`, `نزد`, `پیش`, `روی`, `زیر`, `پشت`, `کنار`, `میان`, `درون`, `بیرون`,
+      `بالای`, `پایین`, `درباره`, `درباره‌ی`, `مانند`, `مثل`, `همچون`, `سوای`, `توسط`, `علیه`
+    ]);
+
+    const MULTI_PREPOSITIONS = [
+      `پس از`, `پیش از`, `بعد از`, `قبل از`, `نسبت به`, `به سوی`, `به طرف`, `غیر از`
+    ];
+
+    const LINKING_VERBS = new Set([
+      `است`, `هست`, `نیست`, `بود`, `بودم`, `بودی`, `بودیم`, `بودید`, `بودند`,
+      `نبود`, `نبودم`, `نبودند`, `باش`, `باشم`, `باشی`, `باشد`, `باشیم`, `باشید`, `باشند`, `نباشد`,
+      `می‌باشد`, `می‌باشند`, `شد`, `شدم`, `شدی`, `شدیم`, `شدید`, `شدند`, `نشد`,
+      `می‌شود`, `می‌شوم`, `می‌شوی`, `می‌شویم`, `می‌شوید`, `می‌شوند`, `نمی‌شود`,
+      `شود`, `شوم`, `شوی`, `شویم`, `شوید`, `شوند`,
+      `گشت`, `گشتم`, `گشتند`, `گردید`, `گردیدند`, `می‌گردد`, `گردد`, `نگردد`,
+      `هستم`, `هستی`, `هستیم`, `هستید`, `هستند`, `نیستم`, `نیستی`, `نیستیم`, `نیستید`, `نیستند`
+    ]);
+
+    const COMMON_VERBS = new Set([
+      `خواند`, `خواندم`, `خواندی`, `خواندیم`, `خواندید`, `خواندند`, `می‌خواند`, `می‌خوانم`, `بخوان`, `بخواند`, `بخوانیم`,
+      `نوشت`, `نوشتم`, `نوشتی`, `نوشتیم`, `نوشتند`, `می‌نویسد`, `می‌نویسم`, `بنویس`, `بنویسد`,
+      `گفت`, `گفتم`, `گفتی`, `گفتیم`, `گفتند`, `می‌گوید`, `می‌گویم`, `بگو`, `بگوید`,
+      `دید`, `دیدم`, `دیدی`, `دیدیم`, `دیدند`, `می‌بیند`, `می‌بینم`, `ببین`, `ببیند`,
+      `رفت`, `رفتم`, `رفتی`, `رفتیم`, `رفتند`, `می‌رود`, `می‌روم`, `برو`, `برود`, `برویم`, `بروید`,
+      `آمد`, `آمدم`, `آمدی`, `آمدیم`, `آمدند`, `می‌آید`, `می‌آیم`, `بیا`, `بیاید`,
+      `کرد`, `کردم`, `کردی`, `کردیم`, `کردند`, `می‌کند`, `می‌کنم`, `می‌کنیم`, `می‌کنند`, `بکن`, `کند`,
+      `داد`, `دادم`, `دادی`, `دادیم`, `دادند`, `می‌دهد`, `می‌دهم`, `بده`, `بدهد`,
+      `داشت`, `داشتم`, `داشتی`, `داشتیم`, `داشتند`, `دارد`, `دارم`, `داری`, `داریم`, `دارید`, `دارند`, `ندارد`,
+      `گرفت`, `گرفتم`, `گرفتند`, `می‌گیرد`, `بگیر`, `بگیرد`,
+      `آفرید`, `آفریدی`, `می‌آفریند`, `پرورد`, `ستود`, `بخشید`, `می‌بخشد`, `ببخش`, `ببخشد`,
+      `نشست`, `نشستم`, `نشستند`, `می‌نشیند`, `بنشین`, `برخاست`, `ایستاد`, `افتاد`,
+      `بارید`, `می‌بارد`, `دمید`, `تابید`, `می‌تابد`, `وزید`, `می‌وزد`, `رویید`, `می‌روید`, `شکفت`,
+      `ساخت`, `می‌سازد`, `بساز`, `سراید`, `سرود`, `اندیشید`, `کوشید`, `پرسید`, `شنید`, `می‌شنود`, `بشنو`,
+      `خرید`, `می‌خرد`, `فروخت`, `آورد`, `می‌آورد`, `بیاور`, `برد`, `می‌برد`, `ببر`,
+      `خورد`, `می‌خورد`, `نوشید`, `می‌نوشد`, `ماند`, `می‌ماند`, `می‌مانند`, `رسید`, `می‌رسد`,
+      `دانست`, `می‌داند`, `بدان`, `بدانید`, `توانست`, `می‌تواند`, `خواست`, `می‌خواهد`,
+      `یافت`, `می‌یابد`, `گذشت`, `می‌گذرد`, `نگریست`, `گریست`, `خندید`, `می‌خندد`,
+      `فرستاد`, `آموخت`, `می‌آموزد`, `بیندیش`, `بنوش`, `بخشید`, `فرما`, `بفرما`, `نهاد`, `افکند`, `پخت`
+    ]);
+
+    const TRANSITIVE_VERBS = new Set([
+      `خواند`, `خواندم`, `خواندی`, `خواندیم`, `خواندند`, `می‌خواند`, `می‌خوانم`, `بخوان`, `بخواند`,
+      `نوشت`, `نوشتم`, `نوشتی`, `نوشتیم`, `نوشتند`, `می‌نویسد`, `می‌نویسم`, `بنویس`,
+      `گفت`, `گفتم`, `گفتند`, `می‌گوید`, `بگو`,
+      `دید`, `دیدم`, `دیدند`, `می‌بیند`, `ببین`,
+      `کرد`, `کردم`, `کردند`, `می‌کند`, `می‌سازد`, `می‌سازند`,
+      `داد`, `دادم`, `دادند`, `می‌دهد`, `ببخش`, `بخشید`,
+      `داشت`, `دارد`, `دارم`, `داری`, `داریم`, `دارند`, `ندارد`,
+      `گرفت`, `می‌گیرد`, `آفرید`, `ساخت`, `سرود`, `پرسید`, `شنید`, `خرید`, `فروخت`, `آورد`, `بیاور`, `برد`, `خورد`, `نوشید`, `آموخت`, `یافت`, `فرستاد`, `پخت`, `نهاد`
+    ]);
+
+    const COMPOUND_VERBS = new Set([
+      `تلاش کرد`, `گوش داد`, `گوش دهید`, `کمک کرد`, `سخن گفت`, `نگاه کرد`, `نگاه کنید`,
+      `پاسخ داد`, `پرواز کرد`, `آغاز کرد`, `شروع کرد`, `صدا زد`, `فریاد زد`,
+      `دوست دارد`, `دوست دارم`, `یاد گرفت`, `نشان داد`, `انجام داد`, `دعا کن`,
+      `عطا فرما`, `گم شد`, `بیدار شد`, `روشن می‌سازد`, `بالا می‌برد`, `لبخند زد`
+    ]);
+
+    const VOCATIVE_PARTICLES = new Set([`ای`, `یا`, `آی`, `الا`]);
+
+    const PRONOUNS = new Set([
+      `من`, `تو`, `او`, `ما`, `شما`, `ایشان`, `آنها`, `آنان`, `اینها`, `خود`, `خویش`, `خویشتن`
+    ]);
+
+    const PROPER_NOUNS = new Set([
+      `علی`, `رضا`, `حسن`, `حسین`, `محمد`, `مهدی`, `سارا`, `مریم`, `زهرا`, `فاطمه`, `امیر`, `سهراب`,
+      `سعدی`, `حافظ`, `فردوسی`, `مولانا`, `پروین`, `ایران`, `تهران`, `شیراز`, `اصفهان`, `خراسان`,
+      `نیشابور`, `خدا`, `خداوند`, `پروردگار`, `اله`, `آفریدگار`
+    ]);
+
+    const PRE_ADJECTIVES = new Set([
+      `این`, `آن`, `همین`, `همان`, `چنین`, `چنان`,
+      `یک`, `دو`, `سه`, `چهار`, `پنج`, `شش`, `هفت`, `هشت`, `نه`, `ده`, `صد`, `هزار`,
+      `اول`, `دوم`, `سوم`, `چهارم`, `اولین`, `نخستین`, `دومین`, `سومین`,
+      `هر`, `همه`, `هیچ`, `چند`, `چندین`, `چه`, `کدام`, `بهترین`, `بزرگ‌ترین`, `کوچک‌ترین`
+    ]);
+
+    const ADJECTIVES = new Set([
+      `زیبا`, `بزرگ`, `کوچک`, `پاک`, `روشن`, `تاریک`, `سفید`, `سیاه`, `سبز`, `آبی`, `سرخ`, `زرد`,
+      `فیروزه‌ای`, `لاجوردی`, `خوب`, `بد`, `نیک`, `نیکو`, `زشت`, `بلند`, `کوتاه`, `پهن`, `باریک`,
+      `گرم`, `سرد`, `تازه`, `کهنه`, `نو`, `قدیمی`, `جدید`, `دانا`, `نادان`, `توانا`, `مهربان`, `دلسوز`,
+      `خوشحال`, `شاد`, `غمگین`, `ناراحت`, `آرام`, `شجاع`, `ترسو`, `باهوش`, `کوشا`, `ساعی`, `تنبل`,
+      `تمیز`, `کثیف`, `خوشبو`, `شیرین`, `تلخ`, `شور`, `ترش`, `سخت`, `آسان`, `دشوار`, `سنگین`, `سبک`,
+      `گران`, `ارزان`, `قوی`, `نیرومند`, `ضعیف`, `پیر`, `جوان`, `عمیق`, `گسترده`, `وسیع`, `پربار`,
+      `درخشان`, `تابان`, `خوش`, `دلنشین`, `دلپذیر`, `ارزشمند`, `گرامی`, `عزیز`, `بخشنده`, `آفریننده`,
+      `فراوان`, `گوارا`, `زلال`, `صاف`, `شفاف`, `آزاد`, `سرفراز`, `سرافراز`, `پرهیزکار`, `درستکار`,
+      `راستگو`, `امین`, `وفادار`, `خسته`, `بیدار`, `هوشیار`, `تشنه`, `گرسنه`, `پر`, `خالی`, `مقدس`,
+      `ایرانی`, `اسلامی`, `ملی`, `علمی`, `ادبی`, `هنری`, `تاریخی`, `بهاری`, `پاییزی`, `زمستانی`,
+      `تابستانی`, `آسمانی`, `زمینی`, `دریایی`, `کوهستانی`, `چوبی`, `طلایی`, `نقره‌ای`, `سفالی`,
+      `زرین`, `سیمین`, `مهتابی`, `آفتابی`, `بارانی`, `ساده`, `پخته`, `خام`, `نرم`, `تند`, `سریع`
+    ]);
+
+    const ADVERBS = new Set([
+      `امروز`, `دیروز`, `فردا`, `پریروز`, `پس‌فردا`, `اکنون`, `حالا`, `هم‌اکنون`,
+      `همیشه`, `پیوسته`, `همواره`, `هرگز`, `هیچ‌گاه`, `گاه`, `گاهی`, `دیشب`, `امشب`, `امسال`, `پارسال`,
+      `زود`, `دیر`, `ناگهان`, `ناگاه`, `سپس`, `آنگاه`, `سرانجام`, `عاقبت`, `تاکنون`, `هنوز`,
+      `اینجا`, `آنجا`, `همه‌جا`, `هرجا`, `بالا`, `پایین`, `بیرون`, `داخل`,
+      `آرام`, `آهسته`, `تند`, `سریع`, `خندان`, `گریان`, `شتابان`, `دوان`, `خاموش`, `شادمان`,
+      `تنها`, `فقط`, `بسیار`, `خیلی`, `فراوان`, `اندکی`, `کمی`, `زیاد`, `بیشتر`, `کمتر`,
+      `دوباره`, `بارها`, `مکرر`, `حتماً`, `قطعاً`, `یقیناً`, `مسلماً`, `البته`, `راستی`,
+      `شاید`, `احتمالاً`, `گویا`, `انگار`, `اصلاً`, `ابداً`, `مطمئناً`, `واقعاً`, `اتفاقاً`,
+      `خوشبختانه`, `متأسفانه`, `ظاهراً`, `تقریباً`, `معمولاً`, `فوراً`, `بلافاصله`, `لطفاً`, `سریعاً`
+    ]);
+
+    const COMMON_NOUNS = new Set([
+      `کتاب`, `داستان`, `مدرسه`, `کلاس`, `معلم`, `دانش‌آموز`, `پدر`, `مادر`, `برادر`, `خواهر`,
+      `دوست`, `همکار`, `انسان`, `مردم`, `فرزند`, `فرزندان`, `کودک`, `خانه`, `باغ`, `حیاط`, `درخت`,
+      `شاخه`, `برگ`, `گل`, `میوه`, `میوه‌ها`, `هوا`, `آسمان`, `زمین`, `دریا`, `کوه`, `رود`, `باران`,
+      `آفتاب`, `خورشید`, `ماه`, `ستاره`, `شهر`, `روستا`, `وطن`, `میهن`, `علم`, `ادب`, `دانش`, `هنر`,
+      `شعر`, `دل`, `جان`, `قلب`, `چشم`, `دست`, `سر`, `زبان`, `سخن`, `نام`, `یاد`, `عشق`, `محبت`,
+      `امید`, `شادی`, `غم`, `نور`, `چراغ`, `راه`, `سفر`, `کار`, `تلاش`, `خدمت`, `علاقه`, `پرنده`,
+      `آواز`, `صدا`, `بو`, `رنگ`, `آب`, `نان`, `غذا`, `دفتر`, `قلم`, `کتابخانه`, `میهمانی`, `فصل`, `بهار`
+    ]);
+
+    let appState = {
+      sentence: SAMPLE_SENTENCES[0].sentence,
+      targetWord: SAMPLE_SENTENCES[0].target,
+      selectedIndex: SAMPLE_SENTENCES[0].index
+    };
+
+    function normalizePersian(str) {
+      if (!str) return ``;
+      return str
+        .replace(/ي/g, `ی`)
+        .replace(/ك/g, `ک`)
+        .replace(/ة/g, `ه`)
+        .replace(/\u200f|\u200e/g, ``)
+        .trim();
+    }
+
+    function stripDiacritics(str) {
+      return normalizePersian(str).replace(/[\u064b-\u065f\u0670]/g, ``);
+    }
+
+    function stripFinalEzafeY(base) {
+      // Converts خانهٔ or خانه‌ی -> خانه, هوای -> هوا for matching
+      if (base.endsWith(`ه‌ی`) || base.endsWith(`هٔ`)) {
+        return base.slice(0, -1);
+      }
+      if (base.endsWith(`ٔ`)) {
+        return base.slice(0, -1);
+      }
+      return base;
+    }
+
+    function tokenizeSentence(text) {
+      const normalized = normalizePersian(text);
+      if (!normalized) return [];
+      const rawParts = normalized.split(/\s+/).filter(Boolean);
+      const tokens = [];
+
+      for (let i = 0; i < rawParts.length; i++) {
+        let part = rawParts[i];
+        let leadPunct = ``;
+        let trailPunct = ``;
+
+        while (part.length && /^[«("'\[]/.test(part[0])) {
+          leadPunct += part[0];
+          part = part.slice(1);
+        }
+        while (part.length && /[»)"'\]،؛.؟!:…]$/.test(part[part.length - 1])) {
+          trailPunct = part[part.length - 1] + trailPunct;
+          part = part.slice(0, -1);
+        }
+        if (!part) continue;
+
+        const hasExplicitKasre = /\u0650$/.test(part);
+        const clean = stripDiacritics(part);
+        const hasImplicitEzafeMark =
+          hasExplicitKasre ||
+          clean.endsWith(`ٔ`) ||
+          clean.endsWith(`ه‌ی`) ||
+          (clean.endsWith(`ای`) && clean.length > 3 && !clean.endsWith(`هایی`)) ||
+          (clean.endsWith(`وی`) && clean.length > 3);
+
+        let root = stripFinalEzafeY(clean);
+        // Strip possessive / ezafe ی on vowel-ending stems like هوای -> هوا, زیبای -> زیبا, صدای -> صدا
+        if (root.endsWith(`ای`) && root.length >= 4 && !ADJECTIVES.has(root) && !COMMON_NOUNS.has(root)) {
+          const candidate = root.slice(0, -1);
+          if (ADJECTIVES.has(candidate) || COMMON_NOUNS.has(candidate) || candidate.endsWith(`ا`)) {
+            root = candidate;
+          }
+        } else if (root.endsWith(`وی`) && root.length >= 4 && !ADJECTIVES.has(root) && !COMMON_NOUNS.has(root)) {
+          const candidate = root.slice(0, -1);
+          if (COMMON_NOUNS.has(candidate) || ADJECTIVES.has(candidate)) {
+            root = candidate;
+          }
+        }
+
+        tokens.push({
+          index: tokens.length,
+          raw: rawParts[i],
+          word: part,
+          clean: clean,
+          root: root,
+          leadPunct: leadPunct,
+          trailPunct: trailPunct,
+          hasExplicitKasre: hasExplicitKasre,
+          hasEzafe: hasImplicitEzafeMark,
+          hasCommaAfter: /[،؛!؟.]/.test(trailPunct)
+        });
+      }
+
+      return tokens;
+    }
+
+    function isVerbToken(tok) {
+      if (!tok) return false;
+      const w = tok.clean;
+      if (LINKING_VERBS.has(w) || COMMON_VERBS.has(w)) return true;
+      if (/^(می|نمی|ب|ن)[\u200c]?[آ-ی]{2,}(م|ی|د|یم|ید|ند)$/.test(w)) {
+        if (!COMMON_NOUNS.has(w) && !ADJECTIVES.has(w) && !ADVERBS.has(w) && !PREPOSITIONS.has(w)) {
+          return true;
+        }
+      }
+      if (/^[آ-ی]{2,}(ید|یدم|یدی|یدند|شت|شتم|شتی|شتند|فت|فتم|فتند|ست|ستم|ستند)$/.test(w)) {
+        if (!COMMON_NOUNS.has(w) && !ADJECTIVES.has(w) && !ADVERBS.has(w)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function isLinkingVerb(tok) {
+      if (!tok) return false;
+      return LINKING_VERBS.has(tok.clean);
+    }
+
+    function isAdjectiveCandidate(tok) {
+      if (!tok) return false;
+      const r = tok.root;
+      const c = tok.clean;
+      if (PRONOUNS.has(r) || PROPER_NOUNS.has(r)) return false;
+      if (ADJECTIVES.has(r) || ADJECTIVES.has(c)) return true;
+      if (/(تر|ترین|‌تر|‌ترین|ناک|مند|آسا|وار|گون|فام)$/.test(r)) return true;
+      if (/(نده|ان)$/.test(r) && !COMMON_NOUNS.has(r) && r.length >= 4) return true;
+      if (r.endsWith(`ی`) && r.length >= 4 && !COMMON_NOUNS.has(r) && !PRONOUNS.has(r)) {
+        // e.g. بهاری، علمی، ایرانی، طلایی، کوچک‌تر، مهربانی? Wait: مهربانی can be noun or adj; check context
+        const stem = r.slice(0, -1);
+        if (COMMON_NOUNS.has(stem) || PROPER_NOUNS.has(stem) || r.endsWith(`یی`)) return true;
+      }
+      return false;
+    }
+
+    function isAdverbCandidate(tok) {
+      if (!tok) return false;
+      const c = tok.clean;
+      if (ADVERBS.has(c) || ADVERBS.has(tok.root)) return true;
+      if (/اً$/.test(tok.word)) return true;
+      return false;
+    }
+
+    function getClauseBounds(tokens, idx) {
+      let start = idx;
+      while (start > 0) {
+        const prev = tokens[start - 1];
+        if (prev.hasCommaAfter && !VOCATIVE_PARTICLES.has(tokens[0]?.clean)) {
+          // Wait: in "ای دوست، امروز به مدرسه برو" comma separates vocative from main clause,
+          // while in "پدر و مادر، چراغ هستند" comma separates subject from predicate!
+          if (/[.؟!]/.test(prev.trailPunct) || prev.trailPunct === `؛`) break;
+          if (isVerbToken(prev)) break;
+        }
+        if (isVerbToken(prev)) break;
+        if (prev.clean === `که` || prev.clean === `زیرا` || prev.clean === `اما` || prev.clean === `ولی`) break;
+        start--;
+      }
+
+      let end = idx;
+      while (end < tokens.length - 1) {
+        const cur = tokens[end];
+        if (/[.؟!؛]/.test(cur.trailPunct) || isVerbToken(cur)) break;
+        const next = tokens[end + 1];
+        if (next && (next.clean === `که` || next.clean === `زیرا` || next.clean === `اما` || next.clean === `ولی`)) break;
+        end++;
+      }
+
+      return { start, end };
+    }
+
+    function findClauseVerb(tokens, start, end) {
+      for (let i = end; i >= start; i--) {
+        if (isVerbToken(tokens[i])) {
+          // Check compound verb with previous token
+          if (i > start) {
+            const pair = `${tokens[i - 1].clean} ${tokens[i].clean}`;
+            if (COMPOUND_VERBS.has(pair)) {
+              return { verbIndex: i, compoundStart: i - 1, verbToken: tokens[i], isLinking: isLinkingVerb(tokens[i]) };
+            }
+          }
+          return { verbIndex: i, compoundStart: i, verbToken: tokens[i], isLinking: isLinkingVerb(tokens[i]) };
+        }
+      }
+      return null;
+    }
+
+    function isInEzafeChain(tokens, i, start) {
+      if (i <= start) return null;
+      const prev = tokens[i - 1];
+      if (!prev) return null;
+      if (prev.hasCommaAfter) return null;
+      if (PREPOSITIONS.has(prev.clean) || VOCATIVE_PARTICLES.has(prev.clean) || prev.clean === `و` || prev.clean === `را`) {
+        return null;
+      }
+      if (PRE_ADJECTIVES.has(prev.clean)) return null;
+
+      // Explicit ezafe mark or vowel+ی mark
+      if (prev.hasEzafe) {
+        return { headIndex: i - 1, headToken: prev, explicit: true };
+      }
+
+      // Implicit ezafe (when student did not type ِ )
+      if (!isVerbToken(prev) && !isAdverbCandidate(prev)) {
+        // Check if prev is a noun or adjective in an ezafe chain
+        if (COMMON_NOUNS.has(prev.root) || isAdjectiveCandidate(prev)) {
+          const cur = tokens[i];
+          if (!isVerbToken(cur) && cur.clean !== `را` && cur.clean !== `و` && !PREPOSITIONS.has(cur.clean) && !isAdverbCandidate(cur)) {
+            // Guard: without explicit ِ , "دانش‌آموز کتاب خرید" is Subject + Bare Object, NOT Ezafe
+            const curIsModifierLike =
+              isAdjectiveCandidate(cur) ||
+              PRONOUNS.has(cur.root) ||
+              PROPER_NOUNS.has(cur.root) ||
+              (i + 1 < tokens.length && tokens[i + 1].clean === `را`);
+            if (curIsModifierLike || i - 1 > start) {
+              return { headIndex: i - 1, headToken: prev, explicit: false };
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    function getNearestNounHead(tokens, headIdx, start) {
+      let cur = headIdx;
+      while (cur > start && isAdjectiveCandidate(tokens[cur]) && !COMMON_NOUNS.has(tokens[cur].root)) {
+        const ez = isInEzafeChain(tokens, cur, start);
+        if (!ez) break;
+        cur = ez.headIndex;
+      }
+      return { index: cur, token: tokens[cur] };
+    }
+
+    function getChainHeadIndex(tokens, idx, start) {
+      let cur = idx;
+      while (cur > start) {
+        const ez = isInEzafeChain(tokens, cur, start);
+        if (!ez) break;
+        cur = ez.headIndex;
+      }
+      return cur;
+    }
+
+    function findPrepositionBefore(tokens, idx, start) {
+      // Direct preposition
+      if (idx > start && PREPOSITIONS.has(tokens[idx - 1].clean)) {
+        // Guard against "درِ خانه" where در is a noun
+        if (!tokens[idx - 1].hasExplicitKasre) {
+          return { prepIndex: idx - 1, prepText: tokens[idx - 1].clean };
+        }
+      }
+      // Preposition + pre-adjective + noun (e.g., "در این باغ", "به هر شهر")
+      if (idx - 1 > start && PRE_ADJECTIVES.has(tokens[idx - 1].clean) && PREPOSITIONS.has(tokens[idx - 2].clean)) {
+        return { prepIndex: idx - 2, prepText: tokens[idx - 2].clean };
+      }
+      // Two-word prepositions like "پس از", "پیش از"
+      if (idx - 1 > start) {
+        const two = `${tokens[idx - 2].clean} ${tokens[idx - 1].clean}`;
+        if (MULTI_PREPOSITIONS.includes(two)) {
+          return { prepIndex: idx - 2, prepText: two };
+        }
+      }
+      return null;
+    }
+
+    function findRaForPhrase(tokens, headIdx, end) {
+      // Walk forward across ezafe modifiers attached to headIdx
+      let cur = headIdx;
+      while (cur < end) {
+        const next = tokens[cur + 1];
+        if (!next) break;
+        if (next.clean === `را`) return cur + 1;
+        if (isVerbToken(next) || PREPOSITIONS.has(next.clean) || next.hasCommaAfter) break;
+        // If next continues the ezafe chain from cur
+        if (tokens[cur].hasEzafe || COMMON_NOUNS.has(tokens[cur].root) || isAdjectiveCandidate(tokens[cur])) {
+          if (next.clean !== `و`) {
+            cur++;
+            continue;
+          }
+        }
+        break;
+      }
+      return -1;
+    }
+
+    function buildGoldenTest(role, word, context) {
+      const verbWord = context.verbWord || `فعل جمله`;
+      const headWord = context.headWord || `اسمِ قبل`;
+      const subjWord = context.subjWord || `نهاد`;
+      const prepWord = context.prepWord || `حرف اضافه`;
+      const conjLeft = context.conjLeft || `کلمهٔ قبل`;
+
+      switch (role) {
+        case `نهاد`:
+          return {
+            title: `پرسش طلایی و آزمون تشخیص نهاد`,
+            question: `پیش از فعل بپرسید: «چه کسی؟» یا «چه چیزی؟» (${verbWord ? `چه کسی یا چه چیزی «${verbWord}»؟` : `انجام‌دهنده یا دارندهٔ حالت کیست؟`})`,
+            applied: `در این جمله، پاسخِ همین پرسش واژهٔ «${word}» است؛ زیرا خبر جمله دربارهٔ آن بیان شده و با فعل جمله هماهنگ است.`
+          };
+        case `مفعول`:
+          return {
+            title: `پرسش طلایی و آزمون تشخیص مفعول`,
+            question: `بپرسید: «چه کسی را؟» یا «چه چیزی را؟» — آیا نشانهٔ «را» در جمله آمده یا می‌توان بعد از آن گذاشت؟`,
+            applied: `در این جمله، «${word}» پاسخِ «چه چیزی را / چه کسی را ${verbWord}؟» است و کار فعل بر روی آن انجام شده است.`
+          };
+        case `متمم`:
+          return {
+            title: `آزمون تشخیص متمم`,
+            question: `نگاه کنید: آیا بلافاصله پیش از این کلمه یکی از حروف اضافه (از، به، با، در، بر، برای، تا و…) آمده است؟`,
+            applied: `چون «${word}» پس از حرف اضافهٔ «${prepWord}» قرار گرفته است، بدون تردید نقشِ «متمم» دارد.`
+          };
+        case `مسند`:
+          return {
+            title: `پرسش طلایی و آزمون تشخیص مسند`,
+            question: `آیا فعل جمله «اسنادی» است (است، بود، شد، گشت، گردید، هست) و این کلمه به پرسش «${subjWord} چگونه است / چیست؟» پاسخ می‌دهد؟`,
+            applied: `«${word}» حالت یا ویژگی‌ای است که به وسیلهٔ فعل اسنادیِ «${verbWord}» به نهاد نسبت داده شده است.`
+          };
+        case `فعل`:
+          return {
+            title: `آزمون تشخیص فعل`,
+            question: `آیا این کلمه انجام کار یا روی دادن حالتی را در زمانِ گذشته، حال یا آینده نشان می‌دهد و می‌توان آن را صرف کرد؟`,
+            applied: `«${word}» هستهٔ اصلی گزارهٔ جمله و نشان‌دهندهٔ زمان و شخص است؛ به همین دلیل نقش «فعل» دارد.`
+          };
+        case `منادا`:
+          return {
+            title: `آزمون تشخیص منادا`,
+            question: `آیا گوینده این کلمه را مستقیم صدا زده و مورد خطاب قرار داده است؟ (می‌توان پیش از آن «ای» گذاشت؟)`,
+            applied: `«${word}» انجام‌دهندهٔ کار نیست، بلکه مورد خطاب قرار گرفته است؛ پس نقش «منادا» دارد.`
+          };
+        case `صفت`:
+          return {
+            title: `آزمون دستوری تشخیص صفت`,
+            question: `پسوند «ـتَر» یا «ـتَرین» به آن اضافه کنید («${word}‌تر») یا با «است» بیازمایید («${headWord} ${word} است») — آیا معنی درست دارد؟`,
+            applied: `«${word}» ویژگی و چگونگی «${headWord}» را بیان می‌کند و آزمونِ پذیرش «تر / است» را می‌گذراند؛ پس «صفت» است.`
+          };
+        case `مضاف‌الیه`:
+          return {
+            title: `آزمون تفکیک مضاف‌الیه از صفت`,
+            question: `۱) آیا به کلمهٔ قبل تعلق دارد («${headWord}ِ کی / مالِ چه چیزی؟») ۲) آیا می‌توان «تر» به آن افزود («${word}‌تر»)? خیر!`,
+            applied: `چون «${word}» پس از کسرهٔ اضافه آمده، تعلق یا وابستگی به «${headWord}» را نشان می‌دهد و «تر» نمی‌گیرد، «مضاف‌الیه» است.`
+          };
+        case `قید`:
+          return {
+            title: `آزمون دستوری تشخیص قید`,
+            question: `۱) کلمه را از جمله حذف کنید؛ آیا ساختار اصلی جمله سالم می‌ماند؟ ۲) آیا به «کِی؟ کجا؟ چگونه؟ چقدر؟» پاسخ می‌دهد؟`,
+            applied: `اگر «${word}» را از جمله برداریم، معنی پایه از بین نمی‌رود؛ زیرا توضیح اضافه‌ای دربارهٔ زمان، مکان یا چگونگیِ جمله می‌دهد.`
+          };
+        case `معطوف`:
+          return {
+            title: `آزمون تشخیص معطوف`,
+            question: `آیا این کلمه بلافاصله بعد از حرف ربط «و» آمده و به کلمهٔ هم‌نقشِ پیش از خود («${conjLeft}») پیوند خورده است؟`,
+            applied: `در این جمله «${word}» پس از «و» آمده و با «${conjLeft}» شریکِ یک نقش است؛ بنابراین «معطوف» نام دارد.`
+          };
+        default:
+          return {
+            title: `راهنمای دستوری پایه هفتم`,
+            question: `این واژه جزو حروف یا نشانه‌های ربط‌دهنده است و خودِ آن نقش اسمی یا فعلی نمی‌گیرد.`,
+            applied: `برای دیدن نقش دستوری، کلمهٔ اصلیِ کنار این نشانه را در جمله انتخاب کنید.`
+          };
+      }
+    }
+
+    function analyzeWordRole(tokens, targetIdx) {
+      const target = tokens[targetIdx];
+      const wClean = target.clean;
+      const wRoot = target.root;
+      const { start, end } = getClauseBounds(tokens, targetIdx);
+      const verbInfo = findClauseVerb(tokens, start, end);
+      const verbWord = verbInfo ? verbInfo.verbToken.clean : ``;
+
+      // 0. Special Check: Particles / Markers (را، حرف اضافه، حرف ندا، حرف ربط)
+      if (wClean === `را`) {
+        const beforeWord = targetIdx > 0 ? tokens[targetIdx - 1].clean : ``;
+        return {
+          role: `نشانهٔ مفعول (حرف)`,
+          stage1Head: `تشخیص نشانهٔ «را» در جمله`,
+          stage1Body: `واژهٔ «را» در فارسی پایه هفتم، خودش نقش مفعول نیست بلکه نشانهٔ مفعول است.`,
+          stage2Head: `راهنمای انتخاب کلمهٔ درست`,
+          stage2Body: beforeWord
+            ? `واژهٔ پیش از «را» (در زنجیرهٔ «${beforeWord}») نقش مفعول دارد. روی کلمهٔ اصلیِ پیش از «را» کلیک کنید.`
+            : `کلمهٔ اصلیِ پیش از «را» را انتخاب کنید تا نقش مفعول آن بررسی شود.`,
+          helperIndex: targetIdx > 0 ? targetIdx - 1 : -1,
+          golden: buildGoldenTest(`نشانه`, target.word, {})
+        };
+      }
+
+      if (PREPOSITIONS.has(wClean) && !target.hasExplicitKasre) {
+        const nextW = targetIdx < tokens.length - 1 ? tokens[targetIdx + 1].clean : ``;
+        return {
+          role: `حرف اضافه (نشانه)`,
+          stage1Head: `شناسایی حرف اضافهٔ «${wClean}»`,
+          stage1Body: `واژهٔ «${wClean}» یکی از حروف اضافهٔ فارسی است که قبل از اسم می‌آید.`,
+          stage2Head: `تأیید نقش سازندهٔ متمم`,
+          stage2Body: nextW
+            ? `خودِ «${wClean}» متمم نیست؛ بلکه اسم پس از آن («${nextW}») نقش «متمم» می‌گیرد.`
+            : `کلمهٔ پس از این حرف اضافه، نقش «متمم» خواهد داشت.`,
+          helperIndex: targetIdx < tokens.length - 1 ? targetIdx + 1 : -1,
+          golden: buildGoldenTest(`نشانه`, target.word, {})
+        };
+      }
+
+      if (VOCATIVE_PARTICLES.has(wClean)) {
+        const nextW = targetIdx < tokens.length - 1 ? tokens[targetIdx + 1].clean : ``;
+        return {
+          role: `حرف ندا (نشانه)`,
+          stage1Head: `شناسایی حرف ندای «${wClean}»`,
+          stage1Body: `«${wClean}» برای صدا زدن و خطاب قرار دادن به کار رفته است.`,
+          stage2Head: `هدایت به منادای جمله`,
+          stage2Body: nextW
+            ? `اسم پس از آن («${nextW}») نقش «منادا» دارد. روی «${nextW}» کلیک کنید.`
+            : `کلمهٔ پس از حرف ندا، نقش «منادا» دارد.`,
+          helperIndex: targetIdx < tokens.length - 1 ? targetIdx + 1 : -1,
+          golden: buildGoldenTest(`نشانه`, target.word, {})
+        };
+      }
+
+      if (wClean === `و`) {
+        const nextW = targetIdx < tokens.length - 1 ? tokens[targetIdx + 1].clean : ``;
+        return {
+          role: `حرف ربط (نشانه‌ٔ پیوند)`,
+          stage1Head: `شناسایی حرف ربط «و»`,
+          stage1Body: `«و» دو واژه یا دو جمله را به هم پیوند می‌دهد.`,
+          stage2Head: `هدایت به معطوف`,
+          stage2Body: nextW
+            ? `واژهٔ هم‌نقشِ پس از آن («${nextW}») معمولاً نقش «معطوف» می‌گیرد.`
+            : `واژهٔ پس از «و» را بررسی کنید.`,
+          helperIndex: targetIdx < tokens.length - 1 ? targetIdx + 1 : -1,
+          golden: buildGoldenTest(`نشانه`, target.word, {})
+        };
+      }
+
+      // 1. Verb Check (فعل و فعل مرکب)
+      if (verbInfo && (targetIdx === verbInfo.verbIndex || targetIdx === verbInfo.compoundStart)) {
+        const isComp = verbInfo.compoundStart !== verbInfo.verbIndex;
+        const fullVerb = isComp
+          ? `${tokens[verbInfo.compoundStart].clean} ${verbInfo.verbToken.clean}`
+          : verbInfo.verbToken.clean;
+        return {
+          role: `فعل`,
+          stage1Head: isComp ? `شناسایی بخشِ فعل مرکب («${fullVerb}»)` : `شناسایی جایگاه و ساختِ فعل در پایان جمله`,
+          stage1Body: `واژهٔ «${target.word}» در جایگاه گزاره قرار دارد و دارای زمان و شناسهٔ فعلی است.`,
+          stage2Head: verbInfo.isLinking ? `اعتبارسنجی دو مرحله‌ای: فعل اسنادی` : `اعتبارسنجی دو مرحله‌ای: فعل غیراسنادی`,
+          stage2Body: verbInfo.isLinking
+            ? `این فعل از افعال اسنادی (مانند است، بود، شد، گشت) است و مسند را به نهاد نسبت می‌دهد.`
+            : `بررسی صرفی تأیید کرد که «${fullVerb}» انجام کار یا روی دادن حالت را بیان می‌کند و نقش «فعل» دارد.`,
+          helperIndex: -1,
+          golden: buildGoldenTest(`فعل`, target.word, { verbWord: fullVerb })
+        };
+      }
+
+      // 2. Conjunct Check (معطوف بعد از «و»)
+      if (targetIdx > 1 && tokens[targetIdx - 1].clean === `و`) {
+        const beforeVav = tokens[targetIdx - 2];
+        // Double check: make sure "و" is NOT starting a brand-new clause with its own verb after a previous verb
+        const prevClauseEndedWithVerb = isVerbToken(beforeVav) && !isVerbToken(target);
+        if (!prevClauseEndedWithVerb && !beforeVav.hasCommaAfter) {
+          return {
+            role: `معطوف`,
+            stage1Head: `قرارگیری بلافاصله پس از حرف ربط «و»`,
+            stage1Body: `واژهٔ «${target.word}» دقیقاً پس از «و» آمده و به واژهٔ «${beforeVav.clean}» پیوند خورده است.`,
+            stage2Head: `اعتبارسنجی دو مرحله‌ای: هم‌نقشی با معطوف‌الیه`,
+            stage2Body: `بررسی مرز جمله تأیید کرد که «و» اینجا آغازگر یک جملهٔ تازه نیست، بلکه دو واژهٔ هم‌نوع («${beforeVav.clean}» و «${wClean}») را پیوند داده است؛ پس «معطوف» است.`,
+            helperIndex: targetIdx - 2,
+            golden: buildGoldenTest(`معطوف`, target.word, { conjLeft: beforeVav.clean })
+          };
+        }
+      }
+
+      // 3. Vocative Check (منادا)
+      const hasVocativeParticle = targetIdx > 0 && VOCATIVE_PARTICLES.has(tokens[targetIdx - 1].clean);
+      const hasVocativeSuffix = /ا$/.test(wClean) && (
+        PROPER_NOUNS.has(wClean.slice(0, -1)) ||
+        [`خدایا`, `پروردگارا`, `بارالها`, `سعدیا`, `حافظا`, `دوستا`, `پادشاها`, `جوانا`, `عزیزا`].includes(wClean)
+      );
+      const isCommaAddressedNoun =
+        targetIdx === start &&
+        target.hasCommaAfter &&
+        verbInfo &&
+        /(ی|ید|و|ا|ب|ن)$/.test(verbWord) &&
+        !isAdverbCandidate(target) &&
+        (/^(ب|ن)/.test(verbWord) || verbWord.endsWith(`ید`) || verbWord.endsWith(`ی`));
+
+      if (hasVocativeParticle || hasVocativeSuffix || isCommaAddressedNoun) {
+        const reason1 = hasVocativeParticle
+          ? `پیش از «${target.word}» حرف ندای «${tokens[targetIdx - 1].clean}» آمده است.`
+          : hasVocativeSuffix
+            ? `واژهٔ «${target.word}» دارای الف ندای «ا» در پایان است.`
+            : `این واژه در آغاز جمله با مکثِ خطاب («،») آمده و فعل جمله خطاب به دوم‌شخص است.`;
+        return {
+          role: `منادا`,
+          stage1Head: `شناسایی نشانه‌های خطاب و صدا زدن`,
+          stage1Body: reason1,
+          stage2Head: `اعتبارسنجی دو مرحله‌ای: تفکیک منادا از نهاد`,
+          stage2Body: `بررسی کردیم که «${target.word}» انجام‌دهندهٔ فعل نیست بلکه مورد خطاب گوینده قرار گرفته است؛ پس نقش «منادا» دارد.`,
+          helperIndex: hasVocativeParticle ? targetIdx - 1 : -1,
+          golden: buildGoldenTest(`منادا`, target.word, {})
+        };
+      }
+
+      // 4. Prepositional Complement Check (متمم)
+      const prepInfo = findPrepositionBefore(tokens, targetIdx, start);
+      if (prepInfo) {
+        return {
+          role: `متمم`,
+          stage1Head: `قرارگیری پس از حرف اضافهٔ «${prepInfo.prepText}»`,
+          stage1Body: `واژهٔ «${target.word}» در گروه حرف اضافهٔ «${prepInfo.prepText} …» قرار گرفته است.`,
+          stage2Head: `اعتبارسنجی دو مرحله‌ای: تأیید هستهٔ متمم`,
+          stage2Body: `بررسی شد که «${prepInfo.prepText}» به عنوان حرف اضافه عمل کرده و «${target.word}» به صورت اسم/ضمیر بلافاصله آن را کامل کرده است؛ پس نقش «متمم» دارد.`,
+          helperIndex: prepInfo.prepIndex,
+          golden: buildGoldenTest(`متمم`, target.word, { prepWord: prepInfo.prepText })
+        };
+      }
+
+      // 5. Post-Ezafe Modifier Check: صفت در برابر مضاف‌الیه
+      const ezafeInfo = isInEzafeChain(tokens, targetIdx, start);
+      if (ezafeInfo) {
+        const nounHead = getNearestNounHead(tokens, ezafeInfo.headIndex, start);
+        const headWord = nounHead.token.clean;
+        const isPronOrProper = PRONOUNS.has(wRoot) || PROPER_NOUNS.has(wRoot);
+        const isAdj = !isPronOrProper && isAdjectiveCandidate(target);
+
+        if (isAdj) {
+          return {
+            role: `صفت`,
+            stage1Head: `قرارگیری پس از کسرهٔ اضافهٔ «${headWord}»`,
+            stage1Body: `واژهٔ «${target.word}» به عنوان وابسته، پس از اسمِ «${headWord}» آمده است.`,
+            stage2Head: `اعتبارسنجی دو مرحله‌ای: تفکیک صفت از مضاف‌الیه`,
+            stage2Body: `با آزمونِ پایه هفتم بررسی شد: «${wRoot}» ویژگی و چگونگیِ «${headWord}» را بیان می‌کند و با «ـتَر» یا «است» سازگار است («${headWord} ${wRoot} است»)؛ بنابراین «صفت» است نه مضاف‌الیه.`,
+            helperIndex: nounHead.index,
+            golden: buildGoldenTest(`صفت`, wRoot, { headWord })
+          };
+        } else {
+          return {
+            role: `مضاف‌الیه`,
+            stage1Head: `قرارگیری پس از کسرهٔ اضافهٔ «${headWord}»`,
+            stage1Body: `واژهٔ «${target.word}» پس از اسمِ «${headWord}» و در زنجیرهٔ اضافه آمده است.`,
+            stage2Head: `اعتبارسنجی دو مرحله‌ای: تفکیک مضاف‌الیه از صفت`,
+            stage2Body: `بررسی نشان داد که «${wRoot}» ویژگیِ توصیفی نیست و پسوند «ـتَر» نمی‌پذیرد؛ بلکه تعلق و وابستگیِ «${headWord}» را به خود نشان می‌دهد؛ پس «مضاف‌الیه» است.`,
+            helperIndex: nounHead.index,
+            golden: buildGoldenTest(`مضاف‌الیه`, wRoot, { headWord })
+          };
+        }
+      }
+
+      // 6. Pre-Nominal Adjective Check (صفت پیشین: این، آن، هر، سه، بهترین...)
+      if (PRE_ADJECTIVES.has(wClean) && targetIdx < end) {
+        const nextTok = tokens[targetIdx + 1];
+        if (nextTok && !isVerbToken(nextTok) && nextTok.clean !== `را` && !PREPOSITIONS.has(nextTok.clean)) {
+          return {
+            role: `صفت`,
+            stage1Head: `قرارگیری پیش از اسمِ «${nextTok.clean}»`,
+            stage1Body: `واژهٔ «${target.word}» همراه با اسمِ پس از خود آمده و به آن اشاره، شمارش یا ویژگیِ پیشین داده است.`,
+            stage2Head: `اعتبارسنجی دو مرحله‌ای: تفکیک صفت از ضمیر`,
+            stage2Body: `چون «${target.word}» به تنهایی به کار نرفته و مستقیماً پیش از اسمِ «${nextTok.clean}» نشسته است، در فارسی هفتم «صفت» به شمار می‌آید.`,
+            helperIndex: targetIdx + 1,
+            golden: buildGoldenTest(`صفت`, target.word, { headWord: nextTok.clean })
+          };
+        }
+      }
+
+      // 7. Predicate Complement (مسند) in Linking Verb Clauses
+      if (verbInfo && verbInfo.isLinking) {
+        // Identify likely subject head at clause start
+        let subjIdx = start;
+        while (subjIdx < verbInfo.verbIndex && (VOCATIVE_PARTICLES.has(tokens[subjIdx].clean) || isAdverbCandidate(tokens[subjIdx]) || PREPOSITIONS.has(tokens[subjIdx].clean))) {
+          if (PREPOSITIONS.has(tokens[subjIdx].clean)) { subjIdx += 2; continue; }
+          subjIdx++;
+        }
+        const subjWord = tokens[subjIdx] ? tokens[subjIdx].clean : `نهاد`;
+        const chainHead = getChainHeadIndex(tokens, targetIdx, start);
+
+        // Is this word standing right before the linking verb (or just before adverbs)?
+        const isAdverb = isAdverbCandidate(target) && targetIdx < verbInfo.verbIndex - 1;
+        if (!isAdverb && (targetIdx === verbInfo.verbIndex - 1 || chainHead > subjIdx || (subjIdx === verbInfo.verbIndex - 1 && isAdjectiveCandidate(target)))) {
+          if (targetIdx !== subjIdx || isAdjectiveCandidate(target)) {
+            return {
+              role: `مسند`,
+              stage1Head: `حضور پیش از فعل اسنادیِ «${verbWord}»`,
+              stage1Body: `جمله دارای فعل اسنادی («${verbWord}») است و «${target.word}» پیش از آن قرار دارد.`,
+              stage2Head: `اعتبارسنجی دو مرحله‌ای: تفکیک مسند از نهاد و صفت`,
+              stage2Body: `چون «${target.word}» در زنجیرهٔ اضافه به اسمِ قبل نچسبیده و حالتی را به نهاد («${subjWord === target.clean ? `ضمیر پنهان` : subjWord}») نسبت می‌دهد، نقش «مسند» دارد.`,
+              helperIndex: verbInfo.verbIndex,
+              golden: buildGoldenTest(`مسند`, target.word, { verbWord, subjWord: subjWord === target.clean ? `او/آن` : subjWord })
+            };
+          }
+        }
+      }
+
+      // 8. Adverb Check (قید)
+      if (isAdverbCandidate(target)) {
+        return {
+          role: `قید`,
+          stage1Head: `شناسایی معنای زمان، مکان، حالت یا مقدار`,
+          stage1Body: `واژهٔ «${target.word}» چگونگی، زمان، مکان یا مقدار وقوع جمله را توضیح می‌دهد.`,
+          stage2Head: `اعتبارسنجی دو مرحله‌ای: آزمون حذف و تفکیک از مسند`,
+          stage2Body: `با آزمون حذف بررسی شد که بدون «${target.word}» هم ارکان اصلی جمله (نهاد و فعل) پابرجا می‌مانند و این کلمه بعد از کسرهٔ اضافه هم نیامده است؛ پس «قید» است.`,
+          helperIndex: -1,
+          golden: buildGoldenTest(`قید`, target.word, { verbWord })
+        };
+      }
+
+      // 9. Object Check (مفعول با «را» یا بدون «را»)
+      if (wClean === `مرا`) {
+        return {
+          role: `مفعول`,
+          stage1Head: `شناسایی ساختِ «من + را» («مرا»)`,
+          stage1Body: `واژهٔ «مرا» شکل کوتاه‌شدهٔ «من را» است و نشانهٔ «را» را در خود دارد.`,
+          stage2Head: `اعتبارسنجی دو مرحله‌ای: تأیید مفعول`,
+          stage2Body: `چون ضمیر «من» همراه با نشانهٔ مفعولی «را» آمده است، نقش «مفعول» دارد.`,
+          helperIndex: -1,
+          golden: buildGoldenTest(`مفعول`, target.word, { verbWord })
+        };
+      }
+
+      const raIdx = findRaForPhrase(tokens, targetIdx, end);
+      if (raIdx !== -1) {
+        return {
+          role: `مفعول`,
+          stage1Head: `همراهی با نشانهٔ «را»`,
+          stage1Body: `پس از گروهِ اسمیِ «${target.word} …» نشانهٔ مفعول («را») در جمله دیده می‌شود.`,
+          stage2Head: `اعتبارسنجی دو مرحله‌ای: تشخیص هستهٔ مفعول`,
+          stage2Body: `در زنجیرهٔ پیش از «را»، واژهٔ «${target.word}» هستهٔ اصلی است (نه صفت یا مضاف‌الیهٔ وابسته)؛ بنابراین نقش «مفعول» دارد.`,
+          helperIndex: raIdx,
+          golden: buildGoldenTest(`مفعول`, target.word, { verbWord })
+        };
+      }
+
+      // Bare Object (مفعول بدون «را»): Transitive verb + subject already present or implicit 1st/2nd person
+      if (verbInfo && TRANSITIVE_VERBS.has(verbWord)) {
+        const hasPriorSubject = (() => {
+          for (let j = start; j < targetIdx; j++) {
+            const tj = tokens[j];
+            if (PREPOSITIONS.has(tj.clean) || VOCATIVE_PARTICLES.has(tj.clean) || isAdverbCandidate(tj)) continue;
+            if (j > start && tokens[j - 1] && PREPOSITIONS.has(tokens[j - 1].clean)) continue;
+            if (!tj.hasCommaAfter || j === start) return true;
+          }
+          return false;
+        })();
+
+        const implicitNon3sg = /(م|ی|یم|ید)$/.test(verbWord);
+        if ((hasPriorSubject || implicitNon3sg) && targetIdx === verbInfo.verbIndex - 1 || (hasPriorSubject && targetIdx > start)) {
+          return {
+            role: `مفعول`,
+            stage1Head: `پاسخ به «چه چیزی را؟» پیش از فعل گذرا`,
+            stage1Body: `فعلِ جمله («${verbWord}») نیازمند مفعول است و «${target.word}» پیش از فعل آمده است.`,
+            stage2Head: `اعتبارسنجی دو مرحله‌ای: مفعولِ بدون «را»`,
+            stage2Body: `با وجود نبودِ نشانهٔ «را»، چون نهاد جمله پیش‌تر مشخص بوده (یا در شناسهٔ فعل پنهان است) و «${target.word}» بر آن کار واقع شده، نقش «مفعول» دارد.`,
+            helperIndex: verbInfo.verbIndex,
+            golden: buildGoldenTest(`مفعول`, target.word, { verbWord })
+          };
+        }
+      }
+
+      // 10. Default Subject Check (نهاد)
+      return {
+        role: `نهاد`,
+        stage1Head: `شناسایی رکن اصلی و آغازین جمله`,
+        stage1Body: `واژهٔ «${target.word}» پیش از فعل آمده و هیچ حرف اضافه، کسرهٔ اضافه یا نشانهٔ «را» بر آن حاکم نیست.`,
+        stage2Head: `اعتبارسنجی دو مرحله‌ای: تأیید نهاد`,
+        stage2Body: `با حذف وابسته‌ها و بررسی هماهنگی با فعل («${verbWord || `فعل جمله`}»)، مشخص شد که «${target.word}» انجام‌دهندهٔ کار یا دارندهٔ حالت و «نهاد» جمله است.`,
+        helperIndex: verbInfo ? verbInfo.verbIndex : -1,
+        golden: buildGoldenTest(`نهاد`, target.word, { verbWord })
+      };
+    }
+
+    function renderSamples() {
+      const container = document.getElementById(`samples-list`);
+      if (!container) return;
+      container.innerHTML = ``;
+      SAMPLE_SENTENCES.forEach((sample, i) => {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `sample-chip`;
+        if (appState.sentence === sample.sentence) {
+          btn.classList.add(`is-active`);
+        }
+        btn.textContent = sample.label;
+        btn.onclick = function() { loadSample(i); };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderTokenChips(tokens) {
+      const container = document.getElementById(`token-chips-row`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      if (!tokens.length) {
+        const emptySpan = document.createElement(`span`);
+        emptySpan.className = `tokens-hint`;
+        emptySpan.textContent = `پس از نوشتن جمله، واژه‌ها برای انتخاب سریع اینجا ظاهر می‌شوند.`;
+        container.appendChild(emptySpan);
+        return;
+      }
+
+      tokens.forEach((tok, idx) => {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `token-btn`;
+        if (idx === appState.selectedIndex) {
+          btn.classList.add(`is-selected`);
+        }
+        btn.textContent = tok.word;
+        btn.onclick = function() { selectTokenByIndex(idx); };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderHighlightedSentence(tokens, targetIdx, helperIdx) {
+      const box = document.getElementById(`sentence-highlight-box`);
+      if (!box) return;
+      box.innerHTML = ``;
+
+      if (!tokens.length) {
+        box.textContent = `جمله‌ای وارد نشده است.`;
+        return;
+      }
+
+      tokens.forEach((tok, i) => {
+        if (i > 0) box.appendChild(document.createTextNode(` `));
+        if (tok.leadPunct) box.appendChild(document.createTextNode(tok.leadPunct));
+
+        if (i === targetIdx) {
+          const span = document.createElement(`span`);
+          span.className = `hl-target`;
+          span.textContent = tok.word;
+          box.appendChild(span);
+        } else if (i === helperIdx) {
+          const span = document.createElement(`span`);
+          span.className = `hl-helper`;
+          span.textContent = tok.word;
+          box.appendChild(span);
+        } else {
+          box.appendChild(document.createTextNode(tok.word));
+        }
+
+        if (tok.trailPunct) box.appendChild(document.createTextNode(tok.trailPunct));
+      });
+    }
+
+    function showNotice(message, type) {
+      const el = document.getElementById(`inline-notice`);
+      if (!el) return;
+      if (!message) {
+        el.className = `inline-notice`;
+        el.textContent = ``;
+        return;
+      }
+      el.className = `inline-notice is-visible ${type === `error` ? `is-error` : `is-info`}`;
+      el.textContent = message;
+    }
+
+    function findTargetTokenIndex(tokens, targetWord, preferredIndex) {
+      const cleanTarget = stripDiacritics(targetWord.replace(/[،؛.؟!«»()"'\[\]:]/g, ``));
+      if (!cleanTarget) return { index: -1, count: 0 };
+
+      const matches = [];
+      tokens.forEach((tok, i) => {
+        if (tok.clean === cleanTarget || tok.root === cleanTarget || tok.word === normalizePersian(targetWord)) {
+          matches.push(i);
+        }
+      });
+
+      if (!matches.length) return { index: -1, count: 0 };
+      if (preferredIndex >= 0 && matches.includes(preferredIndex)) {
+        return { index: preferredIndex, count: matches.length };
+      }
+      return { index: matches[0], count: matches.length };
+    }
+
+    function updateView(saveState) {
+      const sentenceEl = document.getElementById(`sentence-input`);
+      const targetEl = document.getElementById(`target-word-input`);
+      if (sentenceEl && sentenceEl.value !== appState.sentence) {
+        sentenceEl.value = appState.sentence;
+      }
+      if (targetEl && targetEl.value !== appState.targetWord) {
+        targetEl.value = appState.targetWord;
+      }
+
+      const tokens = tokenizeSentence(appState.sentence);
+      const match = findTargetTokenIndex(tokens, appState.targetWord, appState.selectedIndex);
+
+      if (match.index !== -1) {
+        appState.selectedIndex = match.index;
+      } else {
+        appState.selectedIndex = -1;
+      }
+
+      renderSamples();
+      renderTokenChips(tokens);
+
+      if (!tokens.length || !appState.targetWord.trim()) {
+        showNotice(`لطفاً هم جمله و هم کلمهٔ مورد نظر را بنویسید یا از نمونه‌های آماده انتخاب کنید.`, `info`);
+        renderEmptyResult();
+        if (saveState) persistState();
+        return;
+      }
+
+      if (match.index === -1) {
+        showNotice(`واژهٔ «${appState.targetWord}» در این جمله پیدا نشد. روی یکی از واژه‌های جمله کلیک کنید یا املای کلمه را بررسی کنید.`, `error`);
+        renderHighlightedSentence(tokens, -1, -1);
+        renderEmptyResult(`واژه در جمله یافت نشد`);
+        if (saveState) persistState();
+        return;
+      }
+
+      if (match.count > 1) {
+        showNotice(`این واژه ${match.count} بار در جمله آمده است؛ برای تغییر، مستقیماً روی واژهٔ دلخواه در جمله بزنید.`, `info`);
+      } else {
+        showNotice(``, ``);
+      }
+
+      const analysis = analyzeWordRole(tokens, match.index);
+      const targetTok = tokens[match.index];
+
+      const dispEl = document.getElementById(`result-target-display`);
+      const badgeEl = document.getElementById(`result-role-badge`);
+      const s1HeadEl = document.getElementById(`stage1-heading`);
+      const s1TextEl = document.getElementById(`stage1-text`);
+      const s2HeadEl = document.getElementById(`stage2-heading`);
+      const s2TextEl = document.getElementById(`stage2-text`);
+      const gTitleEl = document.getElementById(`golden-card-title`);
+      const gQuestEl = document.getElementById(`golden-question-text`);
+      const gAnsEl = document.getElementById(`golden-applied-answer`);
+
+      if (dispEl) dispEl.textContent = targetTok.word;
+      if (badgeEl) {
+        badgeEl.textContent = analysis.role;
+        badgeEl.setAttribute(`data-role`, analysis.role);
+      }
+      if (s1HeadEl) s1HeadEl.textContent = analysis.stage1Head;
+      if (s1TextEl) s1TextEl.textContent = analysis.stage1Body;
+      if (s2HeadEl) s2HeadEl.textContent = analysis.stage2Head;
+      if (s2TextEl) s2TextEl.textContent = analysis.stage2Body;
+
+      if (gTitleEl) gTitleEl.textContent = analysis.golden.title;
+      if (gQuestEl) gQuestEl.textContent = analysis.golden.question;
+      if (gAnsEl) gAnsEl.textContent = analysis.golden.applied;
+
+      renderHighlightedSentence(tokens, match.index, analysis.helperIndex);
+      if (saveState) persistState();
+    }
+
+    function renderEmptyResult(titleText) {
+      const dispEl = document.getElementById(`result-target-display`);
+      const badgeEl = document.getElementById(`result-role-badge`);
+      const s1HeadEl = document.getElementById(`stage1-heading`);
+      const s1TextEl = document.getElementById(`stage1-text`);
+      const s2HeadEl = document.getElementById(`stage2-heading`);
+      const s2TextEl = document.getElementById(`stage2-text`);
+      const gTitleEl = document.getElementById(`golden-card-title`);
+      const gQuestEl = document.getElementById(`golden-question-text`);
+      const gAnsEl = document.getElementById(`golden-applied-answer`);
+
+      if (dispEl) dispEl.textContent = titleText || `در انتظار انتخاب واژه`;
+      if (badgeEl) {
+        badgeEl.textContent = `—`;
+        badgeEl.removeAttribute(`data-role`);
+      }
+      if (s1HeadEl) s1HeadEl.textContent = `مرحلهٔ اول آماده است`;
+      if (s1TextEl) s1TextEl.textContent = `پس از نوشتن جمله و انتخاب کلمه، جایگاه و نشانه‌ها بررسی می‌شود.`;
+      if (s2HeadEl) s2HeadEl.textContent = `اعتبارسنجی دو مرحله‌ای`;
+      if (s2TextEl) s2TextEl.textContent = `در مرحلهٔ دوم، نقش احتمالی با قواعد کتاب فارسی هفتم تطبیق داده می‌شود.`;
+      if (gTitleEl) gTitleEl.textContent = `پرسش طلایی و آزمون دستوری`;
+      if (gQuestEl) gQuestEl.textContent = `یک واژه را انتخاب کنید تا پرسش طلاییِ مخصوص همان نقش نمایش داده شود.`;
+      if (gAnsEl) gAnsEl.textContent = ``;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            sentence: appState.sentence,
+            targetWord: appState.targetWord,
+            selectedIndex: appState.selectedIndex
+          });
+        }
+      } catch (err) {
+        // Ignore persistence errors outside sandbox
+      }
+    }
+
+    function loadSample(idx) {
+      const sample = SAMPLE_SENTENCES[idx];
+      if (!sample) return;
+      appState.sentence = sample.sentence;
+      appState.targetWord = sample.target;
+      appState.selectedIndex = sample.index;
+      updateView(true);
+    }
+
+    function selectTokenByIndex(idx) {
+      const tokens = tokenizeSentence(appState.sentence);
+      if (!tokens[idx]) return;
+      appState.selectedIndex = idx;
+      appState.targetWord = tokens[idx].word;
+      updateView(true);
+    }
+
+    function handleSentenceInput() {
+      const el = document.getElementById(`sentence-input`);
+      if (!el) return;
+      appState.sentence = el.value;
+      appState.selectedIndex = -1;
+      updateView(true);
+    }
+
+    function handleTargetInput() {
+      const el = document.getElementById(`target-word-input`);
+      if (!el) return;
+      appState.targetWord = el.value;
+      appState.selectedIndex = -1;
+      updateView(true);
+    }
+
+    function handleTargetKeydown(ev) {
+      if (ev && ev.key === `Enter`) {
+        ev.preventDefault();
+        runAnalysis();
+      }
+    }
+
+    function runAnalysis() {
+      const sEl = document.getElementById(`sentence-input`);
+      const tEl = document.getElementById(`target-word-input`);
+      if (sEl) appState.sentence = sEl.value;
+      if (tEl) appState.targetWord = tEl.value;
+      updateView(true);
+    }
+
+    function clearWorkspace() {
+      appState.sentence = ``;
+      appState.targetWord = ``;
+      appState.selectedIndex = -1;
+      updateView(true);
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved.sentence === `string`) {
+            appState.sentence = saved.sentence;
+            appState.targetWord = typeof saved.targetWord === `string` ? saved.targetWord : ``;
+            appState.selectedIndex = typeof saved.selectedIndex === `number` ? saved.selectedIndex : -1;
+          }
+        }
+      } catch (err) {
+        // Fallback to default sample
+      }
+
+      updateView(false);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
